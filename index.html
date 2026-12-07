@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>XDown — Baixar vídeos do X/Twitter</title>
+  <meta name="description" content="Cole o link de um post do X (Twitter) e baixe o vídeo em MP4.">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="brand">
+      <img src="icons/icon-192.png" alt="" width="44" height="44">
+      <div>
+        <h1>XDown</h1>
+        <p>Baixe vídeos e GIFs do X / Twitter</p>
+      </div>
+    </header>
+
+    <form id="form" class="card" autocomplete="off">
+      <label for="url" class="sr-only">Link do post</label>
+      <div class="input-row">
+        <input id="url" name="url" type="url" inputmode="url" required
+               placeholder="https://x.com/usuario/status/123…">
+        <button type="button" id="paste" class="ghost" title="Colar">Colar</button>
+      </div>
+      <button type="submit" id="go" class="primary">Buscar vídeo</button>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="result" hidden></section>
+
+    <button type="button" id="install" class="ghost install" hidden>📲 Instalar como app</button>
+
+    <footer>
+      <p>Dica: depois de instalar no Android, use <b>Compartilhar → XDown</b> direto do app do X.</p>
+      <p class="muted">Use apenas para conteúdo que você tem direito de baixar.</p>
+    </footer>
+  </main>
+
+  <template id="tpl-media">
+    <article class="card media">
+      <video controls playsinline preload="none"></video>
+      <div class="qualities"></div>
+      <div class="progress" hidden><div class="bar"></div><span class="pct"></span></div>
+    </article>
+  </template>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
