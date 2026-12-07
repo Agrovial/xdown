@@ -6,6 +6,8 @@
   <title>XDown — Baixar vídeos do X/Twitter</title>
   <meta name="description" content="Cole o link de um post do X (Twitter) e baixe o vídeo em MP4.">
   <meta name="theme-color" content="#0b0d10">
+  <!-- O CDN do Twitter (video.twimg.com) retorna 403 quando recebe Referer de outro site. -->
+  <meta name="referrer" content="no-referrer">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">

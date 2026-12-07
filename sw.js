@@ -1,6 +1,6 @@
 // Service worker: deixa o app instalável e abrindo rápido/offline.
 // Só faz cache dos arquivos do próprio app — nunca das APIs ou vídeos.
-const CACHE = 'xdown-v1';
+const CACHE = 'xdown-v2';
 const SHELL = [
   './',
   'index.html',

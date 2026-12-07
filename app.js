@@ -121,7 +121,8 @@ async function getTweet(id) {
 // ---------- Download ----------
 
 async function downloadBlob(url, onProgress) {
-  const r = await fetch(url);
+  // Sem Referer: o CDN do Twitter bloqueia (403) pedidos vindos de outros sites.
+  const r = await fetch(url, { referrerPolicy: 'no-referrer' });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const total = +r.headers.get('content-length') || 0;
   if (!r.body || !total) return r.blob();
@@ -215,7 +216,7 @@ function render(tweet) {
           console.error(e);
           // Reserva: abre o MP4 numa nova aba (no celular: ⋮ → Baixar).
           pct.textContent = 'Abrindo o vídeo em nova aba…';
-          window.open(variant.url, '_blank', 'noopener');
+          window.open(variant.url, '_blank', 'noopener,noreferrer');
           setStatus('Não deu pra baixar direto. Na nova aba, use "Baixar"/"Salvar vídeo".', 'error');
         } finally {
           buttons.forEach((x) => (x.disabled = false));
